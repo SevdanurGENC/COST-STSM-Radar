@@ -1,0 +1,142 @@
+{
+ "lastRun": null,
+ "actions": [
+  {
+   "code": "CA24146",
+   "acronym": "MLQC4FC",
+   "title": "Machine Learning and Quantum Computing for Future Colliders",
+   "status": "applied",
+   "appliedOn": "2026-12-05",
+   "myWorkingGroups": [
+    "WG1",
+    "WG2",
+    "WG5"
+   ],
+   "topic": "Kuantum hesaplama + makine öğrenmesi",
+   "links": {
+    "cost": "https://www.cost.eu/actions/CA24146/",
+    "site": "https://cost-mlqc4fc.github.io/",
+    "grants": "https://cost-mlqc4fc.github.io/resources-grants.html"
+   },
+   "pages": [
+    "https://www.cost.eu/actions/CA24146/",
+    "https://cost-mlqc4fc.github.io/resources-grants.html",
+    "https://cost-mlqc4fc.github.io/news.html",
+    "https://cost-mlqc4fc.github.io/events-training.html"
+   ],
+   "lead": {
+    "proposerCountry": "İtalya",
+    "grantHolder": "Fondazione Alma Mater (Bologna Üniversitesi), İtalya",
+    "mcCountries": 27,
+    "turkeyMC": "var (1–2 kişi)"
+   }
+  },
+  {
+   "code": "CA24148",
+   "acronym": "EEG101",
+   "title": "EEG101: Fundamentals of Open & Rigorous EEG Science",
+   "status": "applied",
+   "appliedOn": "2026-12-05",
+   "myWorkingGroups": [
+    "WG1",
+    "WG2"
+   ],
+   "topic": "Nöroinformatik · EEG",
+   "links": {
+    "cost": "https://www.cost.eu/actions/CA24148/",
+    "site": "https://eeg101.eu",
+    "grants": "https://eeg101.eu/grants"
+   },
+   "pages": [
+    "https://www.cost.eu/actions/CA24148/",
+    "https://eeg101.eu",
+    "https://eeg101.eu/grants"
+   ],
+   "lead": {
+    "proposerCountry": "Birleşik Krallık",
+    "grantHolder": null,
+    "mcCountries": 31,
+    "turkeyMC": "var (2 kişi)",
+    "period": "2025–2029"
+   }
+  },
+  {
+   "code": "CA25112",
+   "acronym": "MigrAInet",
+   "title": "Network for comprehensive characterization and management of MIGRAINE subTypes: multidisciplinary AI-driven approach",
+   "status": "applied",
+   "appliedOn": "2026-12-05",
+   "myWorkingGroups": [
+    "WG1",
+    "WG3",
+    "WG5"
+   ],
+   "topic": "Yapay zekâ · biyobelirteç · nörogörüntüleme",
+   "links": {
+    "cost": "https://www.cost.eu/actions/CA25112/"
+   },
+   "pages": [
+    "https://www.cost.eu/actions/CA25112/"
+   ],
+   "lead": {
+    "proposerCountry": null,
+    "grantHolder": null,
+    "mcCountries": 26,
+    "turkeyMC": "var (2 kişi)"
+   }
+  },
+  {
+   "code": "CA24161",
+   "acronym": "INDoS",
+   "title": "Improving Neuroimaging Data for Sharing",
+   "status": "applied",
+   "appliedOn": "2026-12-05",
+   "myWorkingGroups": [
+    "WG1",
+    "WG3"
+   ],
+   "topic": "Nörogörüntüleme · veri kalitesi",
+   "links": {
+    "cost": "https://www.cost.eu/actions/CA24161/",
+    "site": "https://www.indos-costaction.eu"
+   },
+   "pages": [
+    "https://www.cost.eu/actions/CA24161/",
+    "https://www.indos-costaction.eu"
+   ],
+   "lead": {
+    "proposerCountry": "Almanya",
+    "grantHolder": null,
+    "mcCountries": 24,
+    "turkeyMC": "var (2 kişi)"
+   }
+  },
+  {
+   "code": "CA25153",
+   "acronym": "HARPA",
+   "title": "Human-centered Approaches to Responsible Privacy for and with AI",
+   "status": "applied",
+   "appliedOn": "2026-12-05",
+   "myWorkingGroups": [
+    "WG2",
+    "WG3"
+   ],
+   "topic": "Güvenilir yapay zekâ · mahremiyet",
+   "links": {
+    "cost": "https://www.cost.eu/actions/CA25153/"
+   },
+   "pages": [
+    "https://www.cost.eu/actions/CA25153/"
+   ],
+   "lead": {
+    "proposerCountry": null,
+    "grantHolder": null,
+    "mcCountries": null,
+    "turkeyMC": "henüz yok (komite kurulmamış)"
+   }
+  }
+ ],
+ "items": {},
+ "pages": {},
+ "log": []
+}

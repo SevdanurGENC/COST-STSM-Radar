@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COST STSM Radarı</title>
+<meta name="description" content="Takip ettiğim COST Action'ların STSM, konferans hibesi ve eğitim okulu çağrıları">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23003399'/><g fill='%23FFCC00'><circle cx='50' cy='18' r='6'/><circle cx='82' cy='50' r='6'/><circle cx='50' cy='82' r='6'/><circle cx='18' cy='50' r='6'/><circle cx='73' cy='27' r='6'/><circle cx='73' cy='73' r='6'/><circle cx='27' cy='73' r='6'/><circle cx='27' cy='27' r='6'/></g></svg>">
+<style>
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --surface2:#eef1f7; --text:#151a2d; --muted:#5b6380; --line:#dde2ee;
+  --brand:#1f3fa6; --brand-soft:#e3e9fb; --gold:#c99700; --ok:#1d7a4d; --ok-soft:#e1f3ea; --warn:#b45309; --warn-soft:#fdf0e1;
+  --bad:#b42318; --bad-soft:#fde8e6; --glow:rgba(31,63,166,.28); --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1220; --surface:#171b2e; --surface2:#1f2440; --text:#e8eaf3; --muted:#9aa1bd; --line:#2a3052;
+    --brand:#8ea7ff; --brand-soft:#232c55; --gold:#f2c94c; --ok:#5fd39a; --ok-soft:#173528; --warn:#f6ad55; --warn-soft:#3a2a14;
+    --bad:#ff8a80; --bad-soft:#3d1c1a; --glow:rgba(142,167,255,.35); --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1220; --surface:#171b2e; --surface2:#1f2440; --text:#e8eaf3; --muted:#9aa1bd; --line:#2a3052;
+  --brand:#8ea7ff; --brand-soft:#232c55; --gold:#f2c94c; --ok:#5fd39a; --ok-soft:#173528; --warn:#f6ad55; --warn-soft:#3a2a14;
+  --bad:#ff8a80; --bad-soft:#3d1c1a; --glow:rgba(142,167,255,.35); --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--brand)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{width:34px;height:34px;flex:none}
+.top h1{font-size:18px;margin:0;line-height:1.2}
+.top .sub{font-size:12.5px;color:var(--muted)}
+.top .grow{flex:1;min-width:0}
+.iconbtn{border:1px solid var(--line);background:var(--surface2);color:var(--text);border-radius:10px;width:38px;height:38px;font-size:17px;cursor:pointer}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{border:0;background:none;color:var(--muted);padding:10px 12px;font:inherit;font-weight:600;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+main{padding:18px 0 48px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12.5px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#0f1220}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip.on{color:#0f1220}}
+.toggles{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.toggles label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.list{display:grid;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);position:relative}
+.card.new{border-color:var(--brand);animation:glow 2.4s ease-in-out 3}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 6px var(--glow)}}
+@media (prefers-reduced-motion: reduce){.card.new{animation:none}}
+.card.expired{opacity:.62}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:600;background:var(--surface2);color:var(--text)}
+.badge.type{background:var(--brand-soft);color:var(--brand)}
+.badge.newb{background:var(--brand);color:#fff}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.card h3{font-size:15.5px;margin:0 0 6px;line-height:1.35;overflow-wrap:anywhere}
+.card h3 a{color:var(--text);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.snippet{font-size:13.5px;color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
+.foot{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted)}
+.empty b{color:var(--text)}
+h2.sec{font-size:15px;margin:22px 0 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.acards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.acard .code{font-size:12.5px;color:var(--muted);font-weight:600}
+.acard h3{margin:2px 0 4px}
+.acard .topic{font-size:13px;color:var(--muted);margin-bottom:8px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px;margin:8px 0}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.links a{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;text-decoration:none;background:var(--surface2);color:var(--text)}
+.health{font-size:12px;color:var(--muted);margin-top:8px}
+.health div{display:flex;gap:6px;align-items:baseline;overflow-wrap:anywhere}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block;transform:translateY(-1px)}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.prose h3{margin:14px 0 6px;font-size:15.5px}
+.prose h3:first-child{margin-top:0}
+.prose ol,.prose ul{padding-left:20px;margin:6px 0}
+.prose li{margin:4px 0}
+.note{font-size:13px;color:var(--muted)}
+pre.log{background:var(--surface2);border-radius:10px;padding:10px 12px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;margin:8px 0 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-block;border-radius:10px;padding:8px 12px;font-weight:600;font-size:13.5px;text-decoration:none;background:var(--brand);color:#fff}
+:root[data-theme="dark"] .btn{color:#0f1220}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0f1220}}
+.btn.ghost{background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+@media (max-width:640px){
+  .summary{grid-template-columns:repeat(2,1fr)}
+  .acards{grid-template-columns:1fr}
+  .top .sub{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#003399"/><g fill="#FFCC00"><circle cx="50" cy="18" r="6"/><circle cx="82" cy="50" r="6"/><circle cx="50" cy="82" r="6"/><circle cx="18" cy="50" r="6"/><circle cx="73" cy="27" r="6"/><circle cx="73" cy="73" r="6"/><circle cx="27" cy="73" r="6"/><circle cx="27" cy="27" r="6"/></g></svg>
+      <div class="grow">
+        <h1>COST STSM Radarı</h1>
+        <div class="sub" id="lastRun">Yükleniyor…</div>
+      </div>
+      <button class="iconbtn" id="theme" title="Gece / gündüz modu" aria-label="Gece / gündüz modu">🌙</button>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="on" data-v="calls">Çağrılar</button>
+      <button data-v="actions">Action'larım</button>
+      <button data-v="howto">Nasıl başvurulur?</button>
+      <button data-v="bot">Bot</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="v-calls">
+    <div class="summary" id="summary"></div>
+    <div class="filters" id="actionChips"></div>
+    <div class="filters" id="typeChips"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="showExpired"> Süresi geçenleri göster</label>
+      <label><input type="checkbox" id="showChanges" checked> Sayfa güncellemelerini göster</label>
+      <label><input type="checkbox" id="showOthers"> Diğer Action'ların çağrılarını göster</label>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="v-actions" hidden>
+    <div class="prose" id="countrySummary" style="margin-bottom:14px"></div>
+    <div class="acards" id="acards"></div>
+  </section>
+
+  <section id="v-howto" hidden>
+    <div class="prose">
+      <h3>STSM nedir?</h3>
+      <p>Short-Term Scientific Mission: üye olduğunuz bir COST Action'ın, başka bir ülkedeki laboratuvara yapacağınız kısa araştırma ziyaretini (genelde 5–90 gün) desteklediği hibe. Yol, konaklama ve yemek masrafına katkı sağlar; genellikle en fazla 4.000 € olur ve ziyaret sonrası rapor onaylanınca ödenir.</p>
+      <h3>Adım adım</h3>
+      <ol>
+        <li><b>Üye olun.</b> Action'ın çalışma grubu üyeliğinin onaylanmasını bekleyin (Action'larım sekmesinde durumu güncelleyebilirsiniz).</li>
+        <li><b>Çağrıyı izleyin.</b> Bu pano yeni çağrıları ve hibe sayfalarındaki değişiklikleri gösterir, Telegram'a da bildirir.</li>
+        <li><b>Ev sahibini bulun.</b> Action'ın üye listesinden ya da toplantılarda tanıştığınız bir laboratuvardan davet/kabul mektubu alın.</li>
+        <li><b>Kısa bir proje gibi planlayın.</b> Net hedef, iş planı, beklenen çıktı (ortak bildiri, veri seti, kod) ve sonrası.</li>
+        <li><b>e-COST'tan başvurun.</b> İş planı, kabul mektubu, bütçe ve CV ile. Çağrı metnindeki kurallara (ev sahibi ülke, süre, son tarih) dikkat edin.</li>
+        <li><b>Görevlendirme alın.</b> Kabul gelince üniversitenizden 2547/39. madde kapsamında kısa süreli görevlendirme isteyin.</li>
+        <li><b>Gidin, rapor verin.</b> Dönüşten sonra genelde 30 gün içinde e-COST'a rapor yükleyin; ödeme rapor onayından sonra yapılır.</li>
+      </ol>
+      <h3>İpuçları</h3>
+      <ul>
+        <li>Türkiye bir <b>ITC</b> (öncelikli) ülkesi: ITC konferans hibelerine de başvurabilirsiniz.</li>
+        <li>Action içi toplantı ve eğitim okullarının yol masrafı ayrıca karşılanabilir; ev sahibini bulmanın en kolay yolu bu toplantılar.</li>
+        <li>Bazı Action'lar sadece COST ülkelerindeki ev sahiplerine izin verir; Avrupa dışı bir ziyaret için önce STSM koordinatörüne sorun.</li>
+        <li>Üye olunca TÜBİTAK <b>2515</b> (COST Aksiyon Üyeleri Ar-Ge Destek Programı) projesine başvurabilirsiniz; sürekli açıktır.</li>
+      </ul>
+      <div class="btnrow">
+        <a class="btn" href="https://e-services.cost.eu/activity/grants" target="_blank" rel="noopener">e-COST hibe başvuruları</a>
+        <a class="btn ghost" href="https://e-services.cost.eu/" target="_blank" rel="noopener">e-COST profilim</a>
+        <a class="btn ghost" href="https://tubitak.gov.tr/tr/destekler/uluslararasi-birlikleri/coklu-birligi-programlari/cost-bilim-ve-teknolojide-avrupa-isbirligi" target="_blank" rel="noopener">TÜBİTAK COST sayfası</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-bot" hidden>
+    <div class="prose">
+      <h3>Bot durumu</h3>
+      <div id="botStatus" class="note"></div>
+      <div class="btnrow" id="botLinks"></div>
+      <h3>Tarama günlüğü</h3>
+      <pre class="log" id="log">—</pre>
+      <h3>Taranan sayfalar</h3>
+      <div class="health" id="allHealth"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  };
+  const ICON = {"STSM":"✈️","Konferans hibesi":"🎤","Sanal hareketlilik":"💻","Eğitim okulu":"🎓","Hibe çağrısı":"📣","Sayfa güncellendi":"🔄"};
+  const STATUS = {applied:["Başvuruldu","warn"], member:["Üye ✓","ok"], rejected:["Kabul edilmedi","bad"], left:["Ayrıldım",""]};
+
+  // Tema
+  const root = document.documentElement;
+  const applyTheme = t => { if(t){ root.setAttribute("data-theme", t); } else { root.removeAttribute("data-theme"); } $("#theme").textContent = (t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "☀️" : "🌙"; };
+  applyTheme(store.get("stsm_theme", null));
+  $("#theme").onclick = () => { const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); const nx = cur === "dark" ? "light" : "dark"; store.set("stsm_theme", nx); applyTheme(nx); };
+
+  // Sekmeler
+  const tabs = [...document.querySelectorAll("nav.tabs button")];
+  const show = v => { tabs.forEach(b => b.classList.toggle("on", b.dataset.v === v)); ["calls","actions","howto","bot"].forEach(x => $("#v-" + x).hidden = x !== v); store.set("stsm_tab", v); };
+  tabs.forEach(b => b.onclick = () => show(b.dataset.v));
+  show(store.get("stsm_tab", "calls"));
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const daysLeft = iso => iso ? Math.round((new Date(iso + "T00:00:00") - today) / 864e5) : null;
+  const fmt = iso => new Date(iso + (iso.length === 10 ? "T00:00:00" : "")).toLocaleDateString("tr-TR", {day:"numeric", month:"short", year:"numeric"});
+  const fmtTime = iso => new Date(iso).toLocaleString("tr-TR", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+
+  let DATA = null;
+  const state = {action: "all", type: "all"};
+  const lastVisit = store.get("stsm_lastVisit", null);
+
+  function deadlinePill(it){
+    if(it.kind === "change") return "";
+    const d = daysLeft(it.deadline);
+    if(d === null) return '<span class="badge">Son tarih belirtilmemiş</span>';
+    if(d < 0) return `<span class="badge bad">Süresi geçti · ${fmt(it.deadline)}</span>`;
+    if(d === 0) return `<span class="badge bad">Bugün son gün</span>`;
+    if(d <= 14) return `<span class="badge warn">${d} gün kaldı · ${fmt(it.deadline)}</span>`;
+    return `<span class="badge ok">${d} gün kaldı · ${fmt(it.deadline)}</span>`;
+  }
+
+  function renderCalls(){
+    const items = Object.values(DATA.items || {});
+    const showExpired = $("#showExpired").checked, showChanges = $("#showChanges").checked, showOthers = $("#showOthers").checked;
+    const actions = DATA.actions || [];
+    const active = items.filter(i => i.kind === "call" && !i.expired);
+    const soon = active.filter(i => { const d = daysLeft(i.deadline); return d !== null && d >= 0 && d <= 14; });
+    const isNew = i => lastVisit && i.firstSeen > lastVisit;
+    $("#summary").innerHTML = [
+      [active.filter(i => i.tracked).length, "açık çağrı (benim Action'larım)"],
+      [soon.filter(i => i.tracked).length, "14 gün içinde kapanacak"],
+      [items.filter(i => i.tracked && isNew(i)).length, "son ziyaretten beri yeni"],
+      [actions.filter(a => a.status === "member").length + " / " + actions.length, "Action'da üyesiniz"]
+    ].map(([n, l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+
+    const chips = [["all","Tümü"]].concat(actions.map(a => [a.code, a.acronym]));
+    if(showOthers) chips.push(["others","Diğer Action'lar"]);
+    if(!chips.some(c => c[0] === state.action)) state.action = "all";
+    $("#actionChips").innerHTML = chips.map(([k, l]) => `<button class="chip${state.action === k ? " on" : ""}" data-a="${esc(k)}">${esc(l)}</button>`).join("");
+    const types = ["all","STSM","Konferans hibesi","Eğitim okulu","Sanal hareketlilik","Hibe çağrısı","Sayfa güncellendi"];
+    $("#typeChips").innerHTML = types.map(t => `<button class="chip${state.type === t ? " on" : ""}" data-t="${esc(t)}">${t === "all" ? "Tüm türler" : (ICON[t] || "") + " " + esc(t)}</button>`).join("");
+
+    let list = items.filter(i => (showOthers || !i.global))
+      .filter(i => showExpired || !i.expired)
+      .filter(i => showChanges || i.kind !== "change")
+      .filter(i => state.action === "all" || (state.action === "others" ? i.global : i.actionCode === state.action))
+      .filter(i => state.type === "all" || i.type === state.type);
+    list.sort((a, b) => {
+      if(!!a.expired !== !!b.expired) return a.expired ? 1 : -1;
+      if(isNew(a) !== isNew(b)) return isNew(a) ? -1 : 1;
+      const da = a.deadline || "9999", db = b.deadline || "9999";
+      if(a.kind !== b.kind) return a.kind === "call" ? -1 : 1;
+      return da.localeCompare(db) || String(b.firstSeen).localeCompare(String(a.firstSeen));
+    });
+
+    if(!DATA.lastRun){
+      $("#list").innerHTML = `<div class="empty"><b>Bot henüz çalışmadı.</b><br>GitHub'da <i>Actions → COST STSM taraması → Run workflow</i> ile ilk taramayı başlatın.</div>`;
+      return;
+    }
+    if(!list.length){
+      $("#list").innerHTML = `<div class="empty"><b>Şu an gösterilecek çağrı yok.</b><br>Action'lar çoğu zaman STSM çağrılarını yılda birkaç kez açar. Bot günde iki kez kontrol ediyor; yeni bir şey çıkınca burada ve Telegram'da göreceksiniz.<br><span class="note">Süresi geçen çağrıları görmek için yukarıdaki kutuyu işaretleyin.</span></div>`;
+      return;
+    }
+    $("#list").innerHTML = list.map(i => {
+      const n = isNew(i);
+      const who = i.acronym ? `<span class="badge">${esc(i.acronym)}</span>` : (i.actionCode ? `<span class="badge">${esc(i.actionCode)}</span>` : "");
+      const host = (() => { try{ return new URL(i.source).host.replace(/^www\./, ""); }catch(e){ return ""; } })();
+      return `<article class="card${n ? " new" : ""}${i.expired ? " expired" : ""}">
+        <div class="meta">${n ? '<span class="badge newb">Yeni</span>' : ""}<span class="badge type">${ICON[i.type] || "📣"} ${esc(i.type)}</span>${who}${deadlinePill(i)}${i.amount ? `<span class="badge">en fazla ${i.amount.toLocaleString("tr-TR")} €</span>` : ""}</div>
+        <h3><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></h3>
+        ${i.snippet && !i.snippet.startsWith(i.title.replace(/…$/, "").slice(0, 60)) ? `<p class="snippet">${esc(i.snippet)}</p>` : ""}
+        <div class="foot"><span>İlk görülme: ${esc(fmtTime(i.firstSeen))}</span>${host ? `<a href="${esc(i.source)}" target="_blank" rel="noopener">Kaynak: ${esc(host)}</a>` : ""}</div>
+      </article>`;
+    }).join("");
+  }
+
+  function healthRows(filterCode){
+    const pages = Object.entries(DATA.pages || {}).filter(([, p]) => filterCode === undefined || p.action === filterCode);
+    if(!pages.length) return '<div>Henüz taranmadı.</div>';
+    return pages.map(([url, p]) => `<div><span class="dot" style="background:${p.ok ? "var(--ok)" : "var(--bad)"}"></span><span><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70))}</a> — ${p.ok ? "açıldı " + esc(fmtTime(p.lastOk)) : "açılmadı (" + esc(p.error || "?") + ")" + (p.lastOk ? ", son başarılı: " + esc(fmtTime(p.lastOk)) : "")}</span></div>`).join("");
+  }
+
+  function renderActions(){
+    const actions = DATA.actions || [];
+    const repo = DATA.repo;
+    const proposers = actions.map(a => a.lead && a.lead.proposerCountry ? `${a.acronym}: ${a.lead.proposerCountry}` : `${a.acronym}: doğrulanamadı`);
+    $("#countrySummary").innerHTML = `<h3>Hangi ülkelerin Action'larına başvurdum?</h3>
+      <p class="note" style="margin:4px 0 8px">COST Action'ları tek bir ülkenin projesi değildir; her biri onlarca ülkeden araştırmacının katıldığı bir ağdır. Yine de her Action'ı bir ülkeden bir ekip önerir ve bir kurum hibeyi yönetir (Grant Holder).</p>
+      <p style="margin:0">${proposers.map(esc).join(" · ")}</p>
+      ${repo ? `<p class="note" style="margin:10px 0 0">Üyeliğiniz onaylanınca <a href="https://github.com/${esc(repo)}/edit/main/bot/config.json" target="_blank" rel="noopener">config.json</a> dosyasında ilgili Action'ın <code>"status"</code> değerini <code>"member"</code> yapın.</p>` : ""}`;
+    $("#acards").innerHTML = actions.map(a => {
+      const st = STATUS[a.status] || [a.status || "?", ""];
+      const L = a.lead || {};
+      const kv = [
+        ["Çalışma gruplarım", (a.myWorkingGroups || []).join(", ")],
+        ["Başvuru tarihi", a.appliedOn ? fmt(a.appliedOn) : ""],
+        ["Öneren ülke", L.proposerCountry || "doğrulanamadı"],
+        ["Hibe yöneticisi", L.grantHolder || "doğrulanamadı"],
+        ["Komitedeki ülke sayısı", L.mcCountries != null ? L.mcCountries : "—"],
+        ["Türkiye komitede", L.turkeyMC || "—"],
+        L.period ? ["Süre", L.period] : null
+      ].filter(Boolean).filter(([, v]) => v !== "");
+      const links = [["cost.eu", a.links && a.links.cost], ["Web sitesi", a.links && a.links.site], ["Hibeler", a.links && a.links.grants]].filter(([, u]) => u);
+      const openCalls = Object.values(DATA.items || {}).filter(i => i.actionCode === a.code && i.kind === "call" && !i.expired).length;
+      return `<article class="card acard">
+        <div class="meta"><span class="code">${esc(a.code)}</span><span class="badge ${st[1]}">${esc(st[0])}</span>${openCalls ? `<span class="badge type">${openCalls} açık çağrı</span>` : ""}</div>
+        <h3>${esc(a.acronym)}</h3>
+        <div class="topic">${esc(a.title)}${a.topic ? " · " + esc(a.topic) : ""}</div>
+        <dl class="kv">${kv.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <div class="links">${links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>
+        <div class="health">${healthRows(a.code)}</div>
+      </article>`;
+    }).join("");
+  }
+
+  function renderBot(){
+    const s = DATA.lastStats;
+    $("#botStatus").innerHTML = DATA.lastRun
+      ? `Son tarama: <b>${esc(fmtTime(DATA.lastRun))}</b>. ${s ? `${s.pages} sayfa denendi, ${s.ok} açıldı, ${s.fail} açılmadı; ${s.newItems} yeni çağrı, ${s.changes} sayfa güncellemesi (${s.seconds} sn).` : ""} Bot her gün 09:17 ve 18:17'de (Türkiye saati) çalışır.`
+      : "Bot henüz hiç çalışmadı.";
+    const repo = DATA.repo;
+    $("#botLinks").innerHTML = repo ? `<a class="btn" href="https://github.com/${esc(repo)}/actions" target="_blank" rel="noopener">Elle tara (Actions)</a><a class="btn ghost" href="https://github.com/${esc(repo)}/edit/main/bot/config.json" target="_blank" rel="noopener">Action listesini düzenle</a><a class="btn ghost" href="https://github.com/${esc(repo)}" target="_blank" rel="noopener">Depo</a>` : "";
+    $("#log").textContent = (DATA.log || []).join("\n") || "—";
+    $("#allHealth").innerHTML = healthRows(undefined);
+  }
+
+  function renderAll(){
+    $("#lastRun").textContent = DATA.lastRun ? `Son tarama ${fmtTime(DATA.lastRun)} · ${(DATA.actions || []).length} Action takip ediliyor` : "Bot henüz çalışmadı";
+    renderCalls(); renderActions(); renderBot();
+  }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-a]"); if(a){ state.action = a.dataset.a; renderCalls(); }
+    const t = e.target.closest("[data-t]"); if(t){ state.type = t.dataset.t; renderCalls(); }
+  });
+  ["#showExpired","#showChanges","#showOthers"].forEach(id => { const el = $(id); el.checked = store.get("stsm_" + id.slice(1), el.checked); el.onchange = () => { store.set("stsm_" + id.slice(1), el.checked); renderCalls(); }; });
+
+  fetch("data.json?t=" + Date.now(), {cache: "no-store"})
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => { DATA = d; renderAll(); setTimeout(() => store.set("stsm_lastVisit", new Date().toISOString()), 4000); })
+    .catch(err => { $("#lastRun").textContent = "Veri okunamadı"; $("#list").innerHTML = `<div class="empty"><b>data.json okunamadı.</b><br>${esc(err.message)}</div>`; });
+})();
+</script>
+</body>
+</html>

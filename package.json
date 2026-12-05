@@ -1,0 +1,13 @@
+{
+  "name": "cost-stsm-radar",
+  "private": true,
+  "type": "module",
+  "description": "COST Action STSM ve hibe çağrılarını takip eden GitHub botu + GitHub Pages panosu + Telegram bildirimi",
+  "scripts": {
+    "scan": "node bot/run.mjs",
+    "telegram-test": "node bot/run.mjs --test-telegram",
+    "test": "node bot/test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "linkedom": "^0.18.5" }
+}
