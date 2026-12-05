@@ -37,6 +37,8 @@ jobs:
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
+        with:
+          ref: main          # her zaman en güncel hali al (eski commit'ten başlayıp çakışmasın)
 
       - name: Node.js kur
         uses: actions/setup-node@v4
@@ -68,7 +70,8 @@ jobs:
             echo "Değişiklik yok."
           else
             git commit -m "Tarama: $(date '+%d.%m.%Y %H:%M')"
-            git pull --rebase --autostash
+            # Aynı anda başka bir tarama kaydettiyse bu taramanın data.json'u geçerli olsun
+            git pull --rebase -X theirs --autostash || { git checkout --theirs docs/data.json && git add docs/data.json && GIT_EDITOR=true git rebase --continue; }
             git push
           fi
 
