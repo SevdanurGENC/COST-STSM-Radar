@@ -5,7 +5,7 @@
       "code": "CA24146",
       "acronym": "MLQC4FC",
       "title": "Machine Learning and Quantum Computing for Future Colliders",
-      "status": "applied",
+      "status": "member",
       "appliedOn": "2026-12-05",
       "myWorkingGroups": [
         "WG1",
@@ -22,14 +22,16 @@
         "https://www.cost.eu/actions/CA24146/",
         "https://cost-mlqc4fc.github.io/resources-grants.html",
         "https://cost-mlqc4fc.github.io/news.html",
-        "https://cost-mlqc4fc.github.io/events-training.html"
+        "https://cost-mlqc4fc.github.io/events-training.html",
+        "https://cost-mlqc4fc.github.io/working-groups-wg2.html"
       ],
       "lead": {
         "proposerCountry": "İtalya",
         "grantHolder": "Fondazione Alma Mater (Bologna Üniversitesi), İtalya",
         "mcCountries": 27,
         "turkeyMC": "var (1–2 kişi)"
-      }
+      },
+      "memberSince": "2026-12-07"
     },
     {
       "code": "CA24148",
@@ -64,7 +66,7 @@
       "code": "CA25112",
       "acronym": "MigrAInet",
       "title": "Network for comprehensive characterization and management of MIGRAINE subTypes: multidisciplinary AI-driven approach",
-      "status": "applied",
+      "status": "rejected",
       "appliedOn": "2026-12-05",
       "myWorkingGroups": [
         "WG1",
@@ -79,11 +81,12 @@
         "https://www.cost.eu/actions/CA25112/"
       ],
       "lead": {
-        "proposerCountry": null,
+        "proposerCountry": "Sırbistan",
         "grantHolder": null,
         "mcCountries": 26,
         "turkeyMC": "var (2 kişi)"
-      }
+      },
+      "note": "Türkiye kontenjanı dolu olduğu için kabul edilmedi (06.12.2026)."
     },
     {
       "code": "CA24161",
@@ -129,10 +132,113 @@
         "https://www.cost.eu/actions/CA25153/"
       ],
       "lead": {
-        "proposerCountry": null,
+        "proposerCountry": "İsveç",
         "grantHolder": null,
         "mcCountries": null,
         "turkeyMC": "henüz yok (komite kurulmamış)"
+      }
+    },
+    {
+      "code": "CA25118",
+      "acronym": "EuroNMC",
+      "title": "European Network for NeuroMorphic Computing",
+      "status": "applied",
+      "appliedOn": "2026-12-06",
+      "myWorkingGroups": [
+        "WG3",
+        "WG4"
+      ],
+      "topic": "Nöromorfik hesaplama · beyin esinli algoritmalar",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA25118/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA25118/"
+      ],
+      "lead": {
+        "proposerCountry": "Almanya",
+        "grantHolder": "Forschungszentrum Jülich (öncü kurum), Almanya",
+        "mcCountries": null,
+        "turkeyMC": null
+      }
+    },
+    {
+      "code": "CA24166",
+      "acronym": "INFLAMomx",
+      "title": "Pan-European Network for Inflammaging: A Multi-omics Integration Approach",
+      "status": "applied",
+      "appliedOn": "2026-12-06",
+      "myWorkingGroups": [
+        "WG1",
+        "WG2"
+      ],
+      "topic": "Multi-omik veri entegrasyonu · biyoinformatik",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA24166/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA24166/"
+      ],
+      "lead": {
+        "proposerCountry": "Hırvatistan",
+        "grantHolder": null,
+        "mcCountries": null,
+        "turkeyMC": null,
+        "period": "2025–2029"
+      }
+    },
+    {
+      "code": "CA24118",
+      "acronym": "ImagingBrainstemHealth",
+      "title": "Advancing human brainstem MRI and its application in clinical research and practice",
+      "status": "applied",
+      "appliedOn": "2026-12-07",
+      "myWorkingGroups": [
+        "WG3",
+        "WG5"
+      ],
+      "topic": "Beyin sapı MR · segmentasyon · nörodejenerasyon",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA24118/",
+        "site": "https://www.uibk.ac.at/en/projects/eu-cost-imagingbrainstemhealth/",
+        "grants": "https://www.uibk.ac.at/en/projects/eu-cost-imagingbrainstemhealth/grants/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA24118/",
+        "https://www.uibk.ac.at/en/projects/eu-cost-imagingbrainstemhealth/",
+        "https://www.uibk.ac.at/en/projects/eu-cost-imagingbrainstemhealth/grants/"
+      ],
+      "lead": {
+        "proposerCountry": "Avusturya",
+        "grantHolder": null,
+        "mcCountries": 28,
+        "turkeyMC": "WG4 lideri Türk (Dr. Pınar Özbay, Boğaziçi)",
+        "period": "Ekim 2025 – Eylül 2029"
+      }
+    },
+    {
+      "code": "CA24128",
+      "acronym": "eVoiceNet",
+      "title": "European Network to Advance the Development and Implementation of Vocal Biomarkers",
+      "status": "applied",
+      "appliedOn": "2026-12-07",
+      "myWorkingGroups": [
+        "WG1",
+        "WG2"
+      ],
+      "topic": "Ses biyobelirteçleri · sağlıkta yapay zekâ",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA24128/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA24128/"
+      ],
+      "lead": {
+        "proposerCountry": "Lüksemburg",
+        "grantHolder": "Luxembourg Institute of Health (LIH)",
+        "mcCountries": null,
+        "turkeyMC": null,
+        "period": "Ekim 2025 – Ekim 2029"
       }
     }
   ],
@@ -160,5 +266,6 @@
     "keepDaysUnseen": 180,
     "keepDaysPageChange": 30
   },
-  "_lead_aciklama": "lead: Action'ı öneren ülke, hibe yöneticisi kurum (Grant Holder), Yönetim Komitesi'nde temsil edilen ülke sayısı ve Türkiye'nin komitede yeri olup olmadığı (Aralık 2026 itibarıyla). null = doğrulanamadı."
+  "_lead_aciklama": "lead: Action'ı öneren ülke, hibe yöneticisi kurum (Grant Holder), Yönetim Komitesi'nde temsil edilen ülke sayısı ve Türkiye'nin komitede yeri olup olmadığı (Aralık 2026 itibarıyla). null = doğrulanamadı.",
+  "_bekleyen_aciklama": "Henüz başvurulmadıysa eklenmedi: CA24147 (AID-AgE), CA23151 (Medi-CaSE), CA24121 (KGELL), CA25130. Başvurduktan sonra yukarıdaki bloklardan birini kopyalayıp ekleyin."
 }
