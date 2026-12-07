@@ -29,7 +29,8 @@
         "proposerCountry": "İtalya",
         "grantHolder": "Fondazione Alma Mater (Bologna Üniversitesi), İtalya",
         "mcCountries": 27,
-        "turkeyMC": "var (1–2 kişi)"
+        "turkeyMC": "var (1–2 kişi)",
+        "period": "30.09.2025 – 29.09.2029"
       },
       "memberSince": "2026-12-07"
     },
@@ -59,7 +60,7 @@
         "grantHolder": null,
         "mcCountries": 31,
         "turkeyMC": "var (2 kişi)",
-        "period": "2025–2029"
+        "period": "24.09.2025 – 23.09.2029"
       }
     },
     {
@@ -111,7 +112,8 @@
         "proposerCountry": "Almanya",
         "grantHolder": null,
         "mcCountries": 24,
-        "turkeyMC": "var (2 kişi)"
+        "turkeyMC": "var (2 kişi)",
+        "period": "30.09.2025 – 29.09.2029"
       }
     },
     {
@@ -135,7 +137,8 @@
         "proposerCountry": "İsveç",
         "grantHolder": null,
         "mcCountries": null,
-        "turkeyMC": "henüz yok (komite kurulmamış)"
+        "turkeyMC": "henüz yok (komite kurulmamış)",
+        "period": "11.09.2026 – 10.09.2030"
       }
     },
     {
@@ -159,7 +162,8 @@
         "proposerCountry": "Almanya",
         "grantHolder": "Forschungszentrum Jülich (öncü kurum), Almanya",
         "mcCountries": null,
-        "turkeyMC": null
+        "turkeyMC": null,
+        "period": "25.09.2026 – 24.09.2030"
       }
     },
     {
@@ -184,7 +188,7 @@
         "grantHolder": null,
         "mcCountries": null,
         "turkeyMC": null,
-        "period": "2025–2029"
+        "period": "29.09.2025 – 28.09.2029"
       }
     },
     {
@@ -213,7 +217,7 @@
         "grantHolder": null,
         "mcCountries": 28,
         "turkeyMC": "WG4 lideri Türk (Dr. Pınar Özbay, Boğaziçi)",
-        "period": "Ekim 2025 – Eylül 2029"
+        "period": "17.10.2025 – 16.10.2029"
       }
     },
     {
@@ -238,7 +242,57 @@
         "grantHolder": "Luxembourg Institute of Health (LIH)",
         "mcCountries": null,
         "turkeyMC": null,
-        "period": "Ekim 2025 – Ekim 2029"
+        "period": "27.10.2025 – 26.10.2029"
+      }
+    },
+    {
+      "code": "CA24147",
+      "acronym": "AID-AgE",
+      "title": "Artificial Intelligence Driven Dental AgEstimation Network",
+      "status": "applied",
+      "appliedOn": "2026-12-07",
+      "myWorkingGroups": [
+        "WG2",
+        "WG3"
+      ],
+      "topic": "Tıbbi görüntüde derin öğrenme · diş röntgeni",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA24147/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA24147/"
+      ],
+      "lead": {
+        "proposerCountry": "Türkiye",
+        "grantHolder": null,
+        "mcCountries": null,
+        "turkeyMC": null,
+        "period": "31.10.2025 – 30.10.2029"
+      }
+    },
+    {
+      "code": "CA23151",
+      "acronym": "Medi-CaSE",
+      "title": "Mediterranean Cancer Screening and Early Diagnosis Network",
+      "status": "applied",
+      "appliedOn": "2026-12-07",
+      "myWorkingGroups": [
+        "WG1",
+        "WG2"
+      ],
+      "topic": "Kanser taraması · erken tanı · yapay zekâ",
+      "links": {
+        "cost": "https://www.cost.eu/actions/CA23151/"
+      },
+      "pages": [
+        "https://www.cost.eu/actions/CA23151/"
+      ],
+      "lead": {
+        "proposerCountry": null,
+        "grantHolder": null,
+        "mcCountries": null,
+        "turkeyMC": null,
+        "period": "24.10.2024 – 23.10.2028"
       }
     }
   ],
@@ -267,5 +321,5 @@
     "keepDaysPageChange": 30
   },
   "_lead_aciklama": "lead: Action'ı öneren ülke, hibe yöneticisi kurum (Grant Holder), Yönetim Komitesi'nde temsil edilen ülke sayısı ve Türkiye'nin komitede yeri olup olmadığı (Aralık 2026 itibarıyla). null = doğrulanamadı.",
-  "_bekleyen_aciklama": "Henüz başvurulmadıysa eklenmedi: CA24147 (AID-AgE), CA23151 (Medi-CaSE), CA24121 (KGELL), CA25130. Başvurduktan sonra yukarıdaki bloklardan birini kopyalayıp ekleyin."
+  "_bekleyen_aciklama": "Henüz başvurulmadıysa eklenmedi: CA24121 (KGELL), CA25130. Başvurduktan sonra bir bloğu kopyalayıp ekleyin."
 }
