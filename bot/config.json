@@ -38,7 +38,7 @@
       "code": "CA24148",
       "acronym": "EEG101",
       "title": "EEG101: Fundamentals of Open & Rigorous EEG Science",
-      "status": "applied",
+      "status": "member",
       "appliedOn": "2026-12-05",
       "myWorkingGroups": [
         "WG1",
@@ -61,7 +61,8 @@
         "mcCountries": 31,
         "turkeyMC": "var (2 kişi)",
         "period": "24.09.2025 – 23.09.2029"
-      }
+      },
+      "memberSince": "2026-12-10"
     },
     {
       "code": "CA25112",
@@ -249,7 +250,7 @@
       "code": "CA24147",
       "acronym": "AID-AgE",
       "title": "Artificial Intelligence Driven Dental AgEstimation Network",
-      "status": "applied",
+      "status": "member",
       "appliedOn": "2026-12-07",
       "myWorkingGroups": [
         "WG2",
@@ -268,7 +269,8 @@
         "mcCountries": null,
         "turkeyMC": null,
         "period": "31.10.2025 – 30.10.2029"
-      }
+      },
+      "memberSince": "2026-12-07"
     },
     {
       "code": "CA23151",
