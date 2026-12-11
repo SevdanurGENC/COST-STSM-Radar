@@ -276,7 +276,7 @@
       "code": "CA23151",
       "acronym": "Medi-CaSE",
       "title": "Mediterranean Cancer Screening and Early Diagnosis Network",
-      "status": "applied",
+      "status": "member",
       "appliedOn": "2026-12-07",
       "myWorkingGroups": [
         "WG1",
@@ -295,7 +295,8 @@
         "mcCountries": null,
         "turkeyMC": null,
         "period": "24.10.2024 – 23.10.2028"
-      }
+      },
+      "memberSince": "2026-12-11"
     }
   ],
   "globalSearch": {
