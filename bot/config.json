@@ -42,7 +42,8 @@
       "appliedOn": "2026-12-05",
       "myWorkingGroups": [
         "WG1",
-        "WG2"
+        "WG2",
+        "WG3"
       ],
       "topic": "Nöroinformatik · EEG",
       "links": {
@@ -94,7 +95,7 @@
       "code": "CA24161",
       "acronym": "INDoS",
       "title": "Improving Neuroimaging Data for Sharing",
-      "status": "applied",
+      "status": "rejected",
       "appliedOn": "2026-12-05",
       "myWorkingGroups": [
         "WG1",
@@ -115,7 +116,9 @@
         "mcCountries": 24,
         "turkeyMC": "var (2 kişi)",
         "period": "30.09.2025 – 29.09.2029"
-      }
+      },
+      "decision": "Too many Actions (çok sayıda Action başvurusu)",
+      "decidedOn": "2026-12-23"
     },
     {
       "code": "CA25153",
@@ -146,7 +149,7 @@
       "code": "CA25118",
       "acronym": "EuroNMC",
       "title": "European Network for NeuroMorphic Computing",
-      "status": "applied",
+      "status": "rejected",
       "appliedOn": "2026-12-06",
       "myWorkingGroups": [
         "WG3",
